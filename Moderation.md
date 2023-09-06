@@ -51,12 +51,25 @@ A "Comment" rule prescribes the automated removal of a comment, based on its con
     "removal_reason": "Said the word 'pizza'"
 }
 ```
-- `community`
-- `match`
-- `type`
-- `whitelist_exempt`
-- `mod_exempt`
-- `message`
-- `removal_reason`
+
+This rule removes all comments containing the word "pizza" posted in the community c/memes. The bot will then reply to the removed comment explaining that it was removed because discussion about pizza are prohibited. Lastly, it will report the removal in the modlog giving "Said the word 'pizza'" as a removal reason. This rule will be valid for all users, including whitelisted users and moderators.
+
+### Keys:
+
+- `community`: string, community where the rule will be active. 
+- `match`: string, content to be removed. Depending on the value of `type` it should be either a string or a [Regular Expression](https://regex101.com/).
+- `type`: string, either `"regex"` or `"exact"`. Type of filter applied in `match`. If the filter is set to "regex", `match` will be treated as a [Regular Expression](https://regex101.com/); if set to "exact" all comments containing the string specified in `match` will be removed.
+- `whitelist_exempt`: boolean, either `true` or `false`. Set to true if whitelisted users should be exempt from the rule. See [Exception](#exception) for more information on the whitelist.
+- `mod_exempt`: boolean, either `true` or `false`. Set to true if community moderators should be exempt from the rule.
+- `message`: either string or `null`. The message with which the bot will reply to the removed content. If set to `null` no reply will be sent.
+- `removal_reason`: either string or `null`. The removal reason which will appear in the modlog. If set to `null` the reason will be left empty.
+
+### Additional examples
+
+## Post
+
+## Exception
+
+## Mention
 
 # Error handling
