@@ -108,6 +108,43 @@ This rule removes all comments containing the string "high ground", case insensi
 
 ## Post
 
+A **Post** rule prescribes the automated removal of a post, based on its title, its content or the link attached to it.
+
+The structure of the rule remains largely unchanged from the **Comment** rule, having only one additional field not present in the former: the `field` key.
+
+```json
+{
+    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/post.json",
+    "rule": "post",
+    "community": "memes",
+    "field": "title",
+    "type": "exact",
+    "match": "pizza",
+    "whitelist_exempt": false,
+    "mod_exempt": false,
+    "message": "Your post has been removed because discussions about pizza are prohibited in this community",
+    "removal_reason": "Said the word 'pizza'"
+}
+```
+
+This rule removes all posts containing the word "pizza" in their title, posted in the community c/memes. The bot will then reply to the removed post explaining that it was removed because discussion about pizza are prohibited. Lastly, it will report the removal in the modlog giving "Said the word 'pizza'" as a removal reason. This rule will be valid for all users, including whitelisted users and moderators.
+
+### Keys
+
+Same as [Comment](#comment), save for one additional key:
+
+|Field Name|Type|Description|
+|---|---|---|
+| `field` | string, either `"title"`, `"body"`, `"link"` or their [combinations](rules-on-multiple-fields) | Field or fields to be checked by the rule |
+
+_Example: the sample rule posted above will remove all posts containing the word "pizza" in their title, but it will NOT remove those containing the word "pizza" in their body, such as a text post saying "I really like pizza" NOR their links, such as attaching the URL "pizza.example.com"._
+
+_To remove these last two occurrences, the bot will require two additional rules with respectively  `"field": "body"` and `"field": "link"`, or a single [rule on multiple fields](rules-on-multiple-fields)._
+
+### Rules on multiple fields
+
+### Additional examples
+
 ## Exception
 
 ## Mention
