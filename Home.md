@@ -1,1 +1,3 @@
-Welcome to the lemmy-automoderator wiki!
+This is the documentation of the Lemmy AutoMod bot. Before proceeding any further, make sure the AutoMod has been succesfully [installed](https://github.com/ornato-t/lemmy-automoderator#installation) on your instance.
+
+Note that for the time being, the AutoMod can only work on local communities. This means that, if the bot has been configured to act on [lemmy.ml](https://lemmy.ml), it won't be able to moderate communities hosted on [lemm.ee](https://lemm.ee) or other instances different from [lemmy.ml](https://lemmy.ml).
