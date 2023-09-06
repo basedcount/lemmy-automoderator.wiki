@@ -36,7 +36,7 @@ All rules include a `$schema` field, used internally to validate the configurati
 
 ## Comment
 
-A "Comment" rule prescribes the automated removal of a comment, based on its content.
+A **Comment** rule prescribes the automated removal of a comment, based on its content.
 
 ```json
 {
@@ -54,17 +54,55 @@ A "Comment" rule prescribes the automated removal of a comment, based on its con
 
 This rule removes all comments containing the word "pizza" posted in the community c/memes. The bot will then reply to the removed comment explaining that it was removed because discussion about pizza are prohibited. Lastly, it will report the removal in the modlog giving "Said the word 'pizza'" as a removal reason. This rule will be valid for all users, including whitelisted users and moderators.
 
-### Keys:
+### Keys
 
 - `community`: string, community where the rule will be active. 
 - `match`: string, content to be removed. Depending on the value of `type` it should be either a string or a [Regular Expression](https://regex101.com/).
-- `type`: string, either `"regex"` or `"exact"`. Type of filter applied in `match`. If the filter is set to "regex", `match` will be treated as a [Regular Expression](https://regex101.com/); if set to "exact" all comments containing the string specified in `match` will be removed.
+- `type`: string, either `"regex"` or `"exact"`. Type of filter applied in `match`. If the filter is set to "regex", `match` will be treated as a [Regular Expression](https://regex101.com/); if set to "exact" all comments containing the string specified in `match` will be removed. 
 - `whitelist_exempt`: boolean, either `true` or `false`. Set to true if whitelisted users should be exempt from the rule. See [Exception](#exception) for more information on the whitelist.
 - `mod_exempt`: boolean, either `true` or `false`. Set to true if community moderators should be exempt from the rule.
 - `message`: either string or `null`. The message with which the bot will reply to the removed content. If set to `null` no reply will be sent.
 - `removal_reason`: either string or `null`. The removal reason which will appear in the modlog. If set to `null` the reason will be left empty.
 
+_Note: when `type` is set to `"exact"`, the search will NOT be CaSe SeNsItIvE. In other words, comments including the word "pizza" will get removed, but comments including the word "Pizza" will NOT._
+
 ### Additional examples
+**Bad words**
+
+```json
+{
+    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/comment.json",
+    "rule": "comment",
+    "community": "general",
+    "match": "/stink|fudge/",
+    "type": "regex",
+    "whitelist_exempt": true,
+    "mod_exempt": false,
+    "message": "Watch your language!",
+    "removal_reason": "Said a bad word"
+}
+```
+
+This rule removes all comments containing either the word "stink" or the word "fudge" posted in the c/general community. When it does so, it also warns telling them to watch their language and specifices in the modlog that the user has said a bad word. Whitelisted users are immune to this rule, so they will be able to use the words "stink" and fudge" freely, however moderators are not, so their comments will be removed.  
+This example uses a match based on a Regular Expression.
+
+**Prequel posting**
+```json
+{
+    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/comment.json",
+    "rule": "comment",
+    "community": "starwars",
+    "match": "/high ground/i",
+    "type": "regex",
+    "whitelist_exempt": false,
+    "mod_exempt": true,
+    "message": "Only the mods can quote the Prequels",
+    "removal_reason": "Prequel posting"
+}
+```
+
+This rule removes all comments containing the string "high ground", case insensitive. If the user is a moderator in the community their comment will NOT be removed, otherwise it will, even if the user is among those whitelisted in the community.
+
 
 ## Post
 
