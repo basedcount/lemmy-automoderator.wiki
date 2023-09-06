@@ -20,4 +20,43 @@ Once an object containing one or more rules has been written, it should be paste
 
 # Syntax
 
+The syntax of configurations follows a strict set of rules to unambiguously highlight what is a valid configuration and what isn't.
+
+Currently, the AutoMod allows four configuration options:
+- [comment.json](#comment), dictates the removal of comments
+- [post.json](#post), dictates the removal of posts
+- [exception.json](#exception), lists exceptions to the two aforementioned rules
+- [mention.json](#mention), describes commands available to the moderators to easily "pin" and "lock" posts
+
+Each of these configurations has to follow a JSON schema, available in the [repository](https://github.com/ornato-t/lemmy-automoderator/tree/master/src/schemas). It is advisable to write new rules in a code editor like [Visual Studio Code](https://code.visualstudio.com/), as it will automatically check for any errors in the configuration as it's being written. An online editor is also available at [this](https://vscode.dev/github/ornato-t/lemmy-automoderator-examples) link (requires a GitHub account).
+
+Various examples of valid configurations are available in the [lemmy-automoderator-examples](https://github.com/ornato-t/lemmy-automoderator-examples) repository.
+
+All rules include a `$schema` field, used internally to validate the configuration and a `rule` field, describing the kind of rule (can be one of `comment,post,exception,mention`.
+
+## Comment
+
+A "Comment" rule prescribes the automated removal of a comment, based on its content.
+
+```json
+{
+    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/comment.json",
+    "rule": "comment",
+    "community": "memes",
+    "match": "pizza",
+    "type": "exact",
+    "whitelist_exempt": false,
+    "mod_exempt": false,
+    "message": "Your comment has been removed because discussions about pizza are prohibited in this community",
+    "removal_reason": "Said the word 'pizza'"
+}
+```
+- `community`
+- `match`
+- `type`
+- `whitelist_exempt`
+- `mod_exempt`
+- `message`
+- `removal_reason`
+
 # Error handling
