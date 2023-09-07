@@ -8,7 +8,7 @@ A **Comment** rule prescribes the automated removal of a comment, based on its c
     "type": "exact",
     "whitelist_exempt": false,
     "mod_exempt": false,
-    "message": "Your comment has been removed because discussions about pizza are prohibited in this community",
+    "message": "Your comment has been removed because I don't like pizza",
     "removal_reason": "Said the word 'pizza'"
 }
 ```
