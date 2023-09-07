@@ -91,3 +91,6 @@ This rule automatically removes all posts whose link contains the word "discord"
     "removal_reason": null
 }
 ```
+
+**Explanation:**  
+This rule automatically removes all posts containing the word "frick" (case insensitive) in their title or body. It's an example of a [rule on multiple fields](rules-on-multiple-fields).
