@@ -12,8 +12,6 @@ Multiple instances of the AutoMod can coexist on the same Lemmy instance, provid
 
 ---
 
-Use the following links to start configuring your bot:
-
 ## Moderation
 - [Comment rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Comment) 
 - [Post rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Post) 
