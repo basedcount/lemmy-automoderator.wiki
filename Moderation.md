@@ -64,8 +64,8 @@ This rule removes all comments containing the word "pizza" posted in the communi
 | `type` | string, either `"regex"` or `"exact"` | Type of filter applied in `match`. If the filter is set to "regex", `match` will be treated as a [Regular Expression](https://regex101.com/); if set to "exact" all comments containing the string specified in `match` will be removed |
 | `whitelist_exempt` | boolean, either `true` or `false` | Set to `true` if whitelisted users should be exempt from the rule. See [Exception](#exception) for more information on the whitelist |
 | `mod_exempt` | boolean, either `true` or `false` | Set to `true` if community moderators should be exempt from the rule |
-| `message` | either string or `null` | The message with which the bot will reply to the removed content. If set to `null` no reply will be sent |
-| `removal_reason` | either string or `null` | The removal reason which will appear in the modlog. If set to `null` the reason will be left empty |
+| `message` | string or `null` | The message with which the bot will reply to the removed content. If set to `null` no reply will be sent |
+| `removal_reason` | string or `null` | The removal reason which will appear in the modlog. If set to `null` the reason will be left empty |
 
 _Note: when `type` is set to `"exact"`, the search will NOT be CaSe SeNsItIvE. In other words, comments including the word "pizza" will get removed, but comments including the word "Pizza" will NOT._
 
@@ -207,7 +207,106 @@ This rule automatically removes all posts whose link contains the word "discord"
 This rule automatically removes all posts containing the word "frick" (case insensitive) in their title or body. It's an example of a [rule on multiple fields](rules-on-multiple-fields).
 
 ## Exception
+An **Exception** rule adds a user to a community's **whitelist**, making them immune to some **Comment** and **Post** rules.
+
+```json
+{
+    "rule": "exception",
+    "community": "general",
+    "user_actor_id": "https://lemmy.ml/u/Bob"
+}
+```
+
+**Explanation:**  
+This rule adds a user named Bob to the whitelist of the c/general community. This means that all **Comment** and **Post** rules for c/general with `"whitelist_exempt": true` will be ignored for comments and posts created by Bob.
+
+### Keys
+
+| Field Name      | Type   | Description                                 |
+| --------------- | ------ | ------------------------------------------- |
+| `community`     | string | Community where the rule will be active     |
+| `user_actor_id` | string | Link to the profile of the whitelisted user |
+
 
 ## Mention
+A **Mention** rule adds commands for community moderators, allowing them to quickly lock or pin a post by replying to it.
+
+Only moderators will be able to run the commands set with this rule.
+
+```json
+{
+    "rule": "mention",
+    "community": "general",
+    "command": "!lock",
+    "action": "lock",
+    "message": "As requested, I am locking this message"
+}
+```
+
+Sample message:
+```
+from u/Bob (moderator):
+
+@AutoMod@lemmy.ml, please !lock this post's comment section.
+```
+
+**Explanation:**  
+This rule locks a post's comment section when a moderator posts a comment containing both a mention to the AutoMod, as well as the "!lock" command.
+
+### Keys
+
+| Field Name  | Type                               | Description                                                                                             |
+| ----------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `community` | string                             | Community where the rule will be active                                                                 |
+| `command`   | string                             | Command to trigger the rule. Must be contained in the mentioning comment.                               |
+| `action`    | string, either `"lock"` or `"pin"` | Action that the bot should take. Either lock its comment section or pin the post to the top of the community |
+| `message`   | string or `null`                   | The message with which the bot will reply to the request. If set to `null` no reply will be sent        |
+
+### Additional Examples
+
+**Pin a post**
+
+```json
+{
+    "rule": "mention",
+    "community": "general",
+    "command": "!pin",
+    "action": "pin",
+    "message": "As requested, I am pinning this message"
+}
+```
+
+Sample message:
+```
+from u/Bob (moderator):
+
+Hey @AutoMod@lemmy.ml, please !pin this post.
+```
+
+**Explanation:**  
+This rule pin (feature) a post to the top of a community. Moderators like Bob will be able to pin posts by using the `!pin` command.
+
+**Lock a post (custom command)**
+
+```json
+{
+    "rule": "mention",
+    "community": "general",
+    "command": "!close_comment_section",
+    "action": "lock",
+    "message": null
+}
+```
+
+Sample message:
+```
+from u/Bob (moderator):
+
+I am disabling this post's comment because you guys cannot behave. 
+@AutoMod@lemmy.ml !close_comment_section
+```
+
+**Explanation:**  
+This rules works just like the first example but with a custom command. Moderators are free to pick the names for their commands when editing the configuration.
 
 # Error handling
