@@ -21,7 +21,7 @@ Add the following lines to your `docker-compose.yml`, as an additional voice und
 ```
 
 The `environment` values will have to be filled with the credentials of the account you'll be using the AutoMod from, as well as your Lemmy instance.  
-The `DISCORD_WEBHOOK_URL` is optional and only necessary if you plan on using the [Discord webhook](#administration) administration feature.
+The `DISCORD_WEBHOOK_URL` is optional and only necessary if you plan on using the [Discord webhook](#https://github.com/ornato-t/lemmy-automoderator/wiki/Discord-integration) administration feature.
 
 ## Standalone Docker container
 
@@ -36,7 +36,7 @@ $ docker run
     -d ornatot/lemmy-automoderator
 ```
 The `-e` values will have to be filled with the credentials of the account you'll be using the AutoMod from, as well as your Lemmy instance.  
-The `DISCORD_WEBHOOK_URL` is optional and only necessary if you plan on using the [Discord webhook](#administration) administration feature.
+The `DISCORD_WEBHOOK_URL` is optional and only necessary if you plan on using the [Discord webhook](https://github.com/ornato-t/lemmy-automoderator/wiki/Discord-integration) administration feature.
 
 Users will also need to change the value of `PORT` to an appropriate port number on the host machine.
 
@@ -49,7 +49,7 @@ Lastly, it is possible to directly run the bot as a Node.js script.
   
 ## Credentials
 To run the bot, it will be necessary to create a `.env` file in the root directory of the project, containing the credentials of the account you'll be using the AutoMod from, as well as your Lemmy instance.  
-The `DISCORD_WEBHOOK_URL` is optional and only necessary if you plan on using the [Discord webhook](#administration) administration feature.
+The `DISCORD_WEBHOOK_URL` is optional and only necessary if you plan on using the [Discord webhook](https://github.com/ornato-t/lemmy-automoderator/wiki/Discord-integration) administration feature.
 
 ```env
 LEMMY_USERNAME=AccountUsername
