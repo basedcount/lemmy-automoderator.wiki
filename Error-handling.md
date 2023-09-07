@@ -67,4 +67,6 @@ This process will be automated in future releases of the bot.
 This is a generic error not necessarily caused by an error in your configuration. If a similar error is encountered feel free to reach out to me by opening an issue. Make sure to include the full error message in your report.
 
 # Error handling with multiple rules
-_TODO_
+If the provided configuration is an array of rules, as explained in the [Inserting multiple rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Inserting-multiple-rules) page, each rule will be treated singularly for the purposes of error handling.
+
+If an array containing some correctly formatted rules and some incorrectly formatted rules is presented, the correctly formatted ones will be inserted, while the faulty ones will not.  If all rules are incorrectly formatted no rules will be inserted. 
