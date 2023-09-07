@@ -1,0 +1,1 @@
+The AutoMod for Lemmy is an open source project published with the GPL-3.0 license by Tommaso Ornato, built for the [Based Count](https://lemmy.basedcount.com) Lemmy instance.
