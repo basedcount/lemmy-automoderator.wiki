@@ -15,10 +15,10 @@ Multiple instances of the AutoMod can coexist on the same Lemmy instance, provid
 Use the following links to start configuring your bot:
 
 ## Moderation
-- [Comment](https://github.com/ornato-t/lemmy-automoderator/wiki/Comment) rules
-- [Post](https://github.com/ornato-t/lemmy-automoderator/wiki/Post) rules
-- [Exception](https://github.com/ornato-t/lemmy-automoderator/wiki/Exception) rules
-- [Mention](https://github.com/ornato-t/lemmy-automoderator/wiki/Mention) rules
+- [Comment rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Comment) 
+- [Post rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Post) 
+- [Exception rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Exception) 
+- [Mention rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Mention) 
 
 ## Administration
 - [Discord integration](https://github.com/ornato-t/lemmy-automoderator/wiki/Discord-integration)
