@@ -53,10 +53,17 @@ The `"community"` field should be filled with the `name` of a community, not its
 
 
 ## You are not a moderator
-Only moderators may specify AutoMod rules. 
+Only moderators may specify AutoMod rules.
+- **If you are a mod** you probably have made a mistake in the `"community"` field and are trying to change the configuration of a community that does exist but where you are not a mod.
+- **If you are an admin** you still can't change the rules of a community, unless you also become a mod in said community
+- **If you are neither a mod nor an admin** what the hell were you thinking?
 
 ## AutoMod is not a moderator
+In its current pre-release version, the AutoMod has to be manually added to a community's mod team. This means that you have to manually write a comment in the target community with the AutoMod's account, appoint it as a mod with your admin/mod and then you'll be able to configure it.
+
+This process will be automated in future releases of the bot.
 
 ## Error while processing AutoMod configuration
+This is a generic error
 
 # Error handling with multiple rules
