@@ -6,6 +6,11 @@ _Example: if the bot has been installed on [lemmy.ml](https://lemmy.ml), it won'
 
 Multiple instances of the AutoMod can coexist on the same Lemmy instance, provided they each have different accounts.
 
+## Installation
+- [Docker with docker-compose](https://github.com/ornato-t/lemmy-automoderator/wiki/Installation#lemmy-deployed-on-docker-with-docker-compose) (recommended)
+- [Docker as a standalone container](https://github.com/ornato-t/lemmy-automoderator/wiki/Installation#standalone-docker-container)
+- [Node script](https://github.com/ornato-t/lemmy-automoderator/wiki/Installation#node-script)
+
 ## Moderation
 - [Comment rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Comment) 
 - [Post rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Post) 
