@@ -30,7 +30,8 @@ Currently, the AutoMod allows four configuration options:
 - [exception.json](https://github.com/ornato-t/lemmy-automoderator/wiki/Exception), lists exceptions to the two aforementioned rules
 - [mention.json](https://github.com/ornato-t/lemmy-automoderator/wiki/Mention), describes commands available to the moderators to easily "pin" and "lock" posts
 
-All rules include a `rule` field, detailing which of the four configuration options it represents (can be one of `"comment","post","exception",mention"`).
+All rules include a `rule` field, detailing which of the four configuration options it represents  
+(can be one of `"comment","post","exception",mention"`).
 
 Each of these configurations has to follow a JSON schema, available in this [repository](https://github.com/ornato-t/lemmy-automoderator/tree/master/src/schemas). Various examples of valid configurations are also available in the [lemmy-automoderator-examples](https://github.com/ornato-t/lemmy-automoderator-examples) repository.
 
