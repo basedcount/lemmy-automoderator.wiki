@@ -73,7 +73,7 @@ If an array containing some correctly formatted rules and some incorrectly forma
 
 The bot will point out which rules are incorrect, specifying what's wrong with each one of them. 
 
-_Example: suppose you were a moderator of c/general and wanted to add whitelist two users: Bob and Alice. You enter the following configuration:_
+_Example: suppose you were a moderator of c/general and wanted to whitelist two users: Bob and Alice. You enter the following configuration:_
 ```json
 [
     {
