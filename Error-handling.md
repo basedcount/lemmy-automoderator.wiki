@@ -91,11 +91,12 @@ _Example: suppose you were a moderator of c/general and wanted to add whitelist 
 
 _the second rule is incorrect, because the community you are moderating is called "general", not "geeneral". The bot will reply as follows:_
 
-```
-Rules partially added. Some of the provided configurations were invalid.  Make sure to consult the bot's documentation to avoid any mistakes. 
 
-The remaining rules were succesfully added.
+> Rules partially added. Some of the provided configurations were invalid.  Make sure to consult the bot's documentation to avoid any mistakes. 
+>
+> The remaining rules were succesfully added.
+>
+> Errors:
+> - Rule 2: No community named "geeneral" was found.
 
-Errors:
-  - Rule 2: No community named "geeneral" was found.
-```
+
