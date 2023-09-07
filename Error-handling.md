@@ -70,3 +70,32 @@ This is a generic error not necessarily caused by an error in your configuration
 If the provided configuration is an array of rules, as explained in the [Inserting multiple rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Inserting-multiple-rules) page, each rule will be treated singularly for the purposes of error handling.
 
 If an array containing some correctly formatted rules and some incorrectly formatted rules is presented, the correctly formatted ones will be inserted, while the faulty ones will not.  If all rules are incorrectly formatted no rules will be inserted. 
+
+The bot will point out which rules are incorrect, specifying what's wrong with each one of them. 
+
+_Example: suppose you were a moderator of c/general and wanted to add whitelist two users: Bob and Alice. You enter the following configuration:_
+```json
+[
+    {
+        "rule": "exception",
+        "user_actor_id": "https://lemmy.ml/u/Bob",
+        "community": "general"
+    },
+    {
+        "rule": "exception",
+        "user_actor_id": "https://lemmy.ml/u/Alice",
+        "community": "geeneral"
+    }
+]
+```
+
+_the second rule is incorrect, because the community you are moderating is called "general", not "geeneral". The bot will reply as follows:_
+
+```
+Rules partially added. Some of the provided configurations were invalid.  Make sure to consult the bot's documentation to avoid any mistakes. 
+
+The remaining rules were succesfully added.
+
+Errors:
+  - Rule 2: No community named "geeneral" was found.
+```
