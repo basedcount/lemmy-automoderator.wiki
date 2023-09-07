@@ -73,3 +73,5 @@ may also be written as:
     }
 ]
 ```
+
+in case of errors with any of the provided configurations, each single rule will be treated singularly as detailed in the [Error handling](https://github.com/ornato-t/lemmy-automoderator/wiki/Error-handling#error-handling-with-multiple-rules) section.
