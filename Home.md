@@ -9,3 +9,16 @@ _Example: if the bot has been installed on [lemmy.ml](https://lemmy.ml), it won'
 To install the AutoMod on a Lemmy instance it's NOT necessary to have access to its server, nor to be an administrator there.
 
 Multiple instances of the AutoMod can coexist on the same Lemmy instance, provided they each have different accounts.
+
+---
+
+Use the following links to start configuring your bot:
+
+## Moderation
+- [Comment](https://github.com/ornato-t/lemmy-automoderator/wiki/Comment) rules
+- [Post](https://github.com/ornato-t/lemmy-automoderator/wiki/Post) rules
+- [Exception](https://github.com/ornato-t/lemmy-automoderator/wiki/Exception) rules
+- [Mention](https://github.com/ornato-t/lemmy-automoderator/wiki/Mention) rules
+
+## Administration
+- [Discord integration](https://github.com/ornato-t/lemmy-automoderator/wiki/Discord-integration)
