@@ -11,11 +11,13 @@ Before any AutoMod configuration rule can be submitted, **the bot needs to be a 
 # Interacting with the bot
 
 Interaction happens through Lemmy DMs, accessible through the "Send Message" button (not "Send Secure Message"!) on the bot's profile.
+
 ![immagine](https://github.com/ornato-t/lemmy-automoderator/assets/53061271/49d40f6e-a9dc-43f7-8c10-4bca95c8045b)
 
 Configurations should be set up in the form of JSON objects. The content of the object will be discussed in the [syntax](#syntax) paragraph.
 
 Once an object containing one or more rules has been written, it should be pasted in the message box without any further formatting. The bot will then process it and reply to the message with either an error message or a confirmation. Error messages will be discussed in the [error handling](#error-handling) paragraph.
+
 ![immagine](https://github.com/ornato-t/lemmy-automoderator/assets/53061271/e70b1925-a228-48f9-9484-5c510abc2744)
 
 # Syntax
@@ -50,7 +52,7 @@ A **Comment** rule prescribes the automated removal of a comment, based on its c
     "removal_reason": "Said the word 'pizza'"
 }
 ```
-
+**Explanation:**  
 This rule removes all comments containing the word "pizza" posted in the community c/memes. The bot will then reply to the removed comment explaining that it was removed because discussion about pizza are prohibited. Lastly, it will report the removal in the modlog giving "Said the word 'pizza'" as a removal reason. This rule will be valid for all users, including whitelisted users and moderators.
 
 ### Keys
@@ -79,11 +81,12 @@ _Note: when `type` is set to `"exact"`, the search will NOT be CaSe SeNsItIvE. I
     "whitelist_exempt": true,
     "mod_exempt": false,
     "message": "Watch your language!",
-    "removal_reason": "Said a bad word"
+    "removal_reason": null
 }
 ```
 
-This rule removes all comments containing either the word "stink" or the word "fudge" posted in the c/general community. When it does so, it also warns telling them to watch their language and specifices in the modlog that the user has said a bad word. Whitelisted users are immune to this rule, so they will be able to use the words "stink" and fudge" freely, however moderators are not, so their comments will be removed.  
+**Explanation:**  
+This rule removes all comments containing either the word "stink" or the word "fudge" posted in the c/general community. When it does so, it also warns telling them to watch their language. The removal reason in the modlog is left blank. Whitelisted users are immune to this rule, so they will be able to use the words "stink" and fudge" freely, however moderators are not, so their comments will be removed.  
 This example uses a match based on a Regular Expression.
 
 **Prequel posting**
@@ -95,12 +98,13 @@ This example uses a match based on a Regular Expression.
     "type": "regex",
     "whitelist_exempt": false,
     "mod_exempt": true,
-    "message": "Only the mods can quote the Prequels",
-    "removal_reason": "Prequel posting"
+    "message": null,
+    "removal_reason": null
 }
 ```
 
-This rule removes all comments containing the string "high ground", case insensitive. If the user is a moderator in the community their comment will NOT be removed, otherwise it will, even if the user is among those whitelisted in the community.
+**Explanation:**  
+This rule removes all comments containing the string "high ground", case insensitive. If the user is a moderator in the community their comment will NOT be removed, otherwise it will, even if the user is among those whitelisted in the community. The bot will NOT comment under the removed comment, nor specify a removal reason in the modlog.
 
 
 ## Post
@@ -123,6 +127,7 @@ The structure of the rule remains largely unchanged from the **Comment** rule, h
 }
 ```
 
+**Explanation:**  
 This rule removes all posts containing the word "pizza" in their title, posted in the community c/memes. The bot will then reply to the removed post explaining that it was removed because discussion about pizza are prohibited. Lastly, it will report the removal in the modlog giving "Said the word 'pizza'" as a removal reason. This rule will be valid for all users, including whitelisted users and moderators.
 
 ### Keys
@@ -139,7 +144,67 @@ _To remove these last two occurrences, the bot will require two additional rules
 
 ### Rules on multiple fields
 
+Suppose you wanted to create a rule to remove a post if a keyword was included in either its title, body or link. Instead of having to create multiple rules for separate fields, you can use the shorthand `+` operator in the `field`, allowing you to combine multiple fields.
+
+The order of the fields isn't important.
+
+```json
+{
+    "rule": "post",
+    "community": "general",
+    "field": "body+title+link",
+    "type": "exact",
+    "match": "cat",
+    "whitelist_exempt": false,
+    "mod_exempt": false,
+    "message": null,
+    "removal_reason": null
+}
+```
+
+**Explanation:**  
+This rule automatically removes all posts containing the word "cat" in either their title, body or link.
+
 ### Additional examples
+
+**Discord link**
+
+```json
+{
+    "rule": "post",
+    "community": "general",
+    "field": "link",
+    "type": "exact",
+    "match": "discord",
+    "whitelist_exempt": true,
+    "mod_exempt": true,
+    "message": "To avoid spam, Discord links are automatically removed",
+    "removal_reason": "Contained a Discord link"
+}
+```
+
+**Explanation:**  
+This rule automatically removes all posts whose link contains the word "discord". This means that any post with a `https://discord.com` URL will be removed, however posts with the word "discord" in their title or body will NOT be removed. This rule is lifted for whitelisted users and moderators.
+
+
+**Bad word**
+
+```json
+{
+    "rule": "post",
+    "community": "general",
+    "field": "title+body",
+    "type": "regex",
+    "match": "/frick/i",
+    "whitelist_exempt": false,
+    "mod_exempt": false,
+    "message": "Watch your language!",
+    "removal_reason": null
+}
+```
+
+**Explanation:**  
+This rule automatically removes all posts containing the word "frick" (case insensitive) in their title or body. It's an example of a [rule on multiple fields](rules-on-multiple-fields).
 
 ## Exception
 
