@@ -36,3 +36,8 @@ All rules include a `rule` field, detailing which of the four configuration opti
 Each of these configurations has to follow a JSON schema, available in this [repository](https://github.com/ornato-t/lemmy-automoderator/tree/master/src/schemas). Various examples of valid configurations are also available in the [lemmy-automoderator-examples](https://github.com/ornato-t/lemmy-automoderator-examples) repository.
 
 Optionally, a `$schema` proprety might be added. This will add JSON schema support (automatic, real time validation) in code editors like [Visual Studio Code](https://code.visualstudio.com/), therefore this is the reccomended setup for writing new rules. An online editor is also available at [this](https://vscode.dev/github/ornato-t/lemmy-automoderator-examples) link (requires a GitHub account).
+
+# Multiple rules
+Instead of inserting a single rule per message, it is also possible to send an array of JSON objects containing multiple rules in a single message.
+
+A detailed guide on how to do so is available in the [Inserting multiple rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Insertng-multiple-rules) page.
