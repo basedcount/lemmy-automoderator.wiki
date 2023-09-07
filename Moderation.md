@@ -284,7 +284,7 @@ Hey @AutoMod@lemmy.ml, please !pin this post.
 ```
 
 **Explanation:**  
-This rule pin (feature) a post to the top of a community. Moderators like Bob will be able to pin posts by using the `!pin` command.
+This rule pins (features) a post to the top of a community. Moderators like Bob will be able to pin posts by using the `!pin` command.
 
 **Lock a post (custom command)**
 
