@@ -1,6 +1,6 @@
 # AutoMod for Lemmy
 
-- [Getting started](https://github.com/ornato-t/lemmy-automoderator/wiki/Getting-started)
+- [Home](https://github.com/ornato-t/lemmy-automoderator/wiki)
 - [Installation](https://github.com/ornato-t/lemmy-automoderator/wiki/Installation)
 - [Configuration - moderator](https://github.com/ornato-t/lemmy-automoderator/wiki/Moderation)
   - [Prerequisites](https://github.com/ornato-t/lemmy-automoderator/wiki/Moderation-prerequisites)
