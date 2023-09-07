@@ -89,7 +89,7 @@ _Example: suppose you were a moderator of c/general and wanted to whitelist two 
 ]
 ```
 
-_the second rule is incorrect, because the community you are moderating is called "general", not "geeneral"._  
+_the second rule is incorrect, because the community you are moderating is called "general", not "geeneral"._   
 _The bot will reply as follows:_
 
 
