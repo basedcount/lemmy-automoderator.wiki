@@ -11,7 +11,7 @@ Before any AutoMod configuration rule can be submitted, **the bot needs to be a 
 # Interacting with the bot
 
 Interaction happens through Lemmy DMs, accessible through the "Send Message" button (not "Send Secure Message"!) on the bot's profile.
-![immagine](https://github.com/ornato-t/lemmy-automoderator/assets/53061271/1fe9e65c-30dc-4b20-ae1f-a2af890d6a00)
+![immagine](https://github.com/ornato-t/lemmy-automoderator/assets/53061271/49d40f6e-a9dc-43f7-8c10-4bca95c8045b)
 
 Configurations should be set up in the form of JSON objects. The content of the object will be discussed in the [syntax](#syntax) paragraph.
 
@@ -28,11 +28,11 @@ Currently, the AutoMod allows four configuration options:
 - [exception.json](#exception), lists exceptions to the two aforementioned rules
 - [mention.json](#mention), describes commands available to the moderators to easily "pin" and "lock" posts
 
-Each of these configurations has to follow a JSON schema, available in the [repository](https://github.com/ornato-t/lemmy-automoderator/tree/master/src/schemas). It is advisable to write new rules in a code editor like [Visual Studio Code](https://code.visualstudio.com/), as it will automatically check for any errors in the configuration as it's being written. An online editor is also available at [this](https://vscode.dev/github/ornato-t/lemmy-automoderator-examples) link (requires a GitHub account).
+All rules include a `rule` field, detailing which of the four configuration options it represents (can be one of `"comment","post","exception",mention"`).
 
-Various examples of valid configurations are available in the [lemmy-automoderator-examples](https://github.com/ornato-t/lemmy-automoderator-examples) repository.
+Each of these configurations has to follow a JSON schema, available in this [repository](https://github.com/ornato-t/lemmy-automoderator/tree/master/src/schemas). Various examples of valid configurations are also available in the [lemmy-automoderator-examples](https://github.com/ornato-t/lemmy-automoderator-examples) repository.
 
-All rules include a `$schema` field, used internally to validate the configuration and a `rule` field, describing the kind of rule (can be one of `comment,post,exception,mention`.
+Optionally, a `$schema` proprety might be added. This will add JSON schema support (automatic, real time validation) in code editors like [Visual Studio Code](https://code.visualstudio.com/), therefore this is the reccomended setup for writing new rules. An online editor is also available at [this](https://vscode.dev/github/ornato-t/lemmy-automoderator-examples) link (requires a GitHub account).
 
 ## Comment
 
@@ -40,7 +40,6 @@ A **Comment** rule prescribes the automated removal of a comment, based on its c
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/comment.json",
     "rule": "comment",
     "community": "memes",
     "match": "pizza",
@@ -73,7 +72,6 @@ _Note: when `type` is set to `"exact"`, the search will NOT be CaSe SeNsItIvE. I
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/comment.json",
     "rule": "comment",
     "community": "general",
     "match": "/stink|fudge/",
@@ -91,7 +89,6 @@ This example uses a match based on a Regular Expression.
 **Prequel posting**
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/comment.json",
     "rule": "comment",
     "community": "starwars",
     "match": "/high ground/i",
@@ -114,7 +111,6 @@ The structure of the rule remains largely unchanged from the **Comment** rule, h
 
 ```json
 {
-    "$schema": "https://raw.githubusercontent.com/ornato-t/lemmy-automoderator/master/src/schemas/post.json",
     "rule": "post",
     "community": "memes",
     "field": "title",
