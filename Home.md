@@ -7,6 +7,9 @@ _Example: if the bot has been installed on [lemmy.ml](https://lemmy.ml), it won'
 Multiple instances of the AutoMod can coexist on the same Lemmy instance, provided they each have different accounts.
 
 ## Moderation
+Moderation rules are written in JSON format, as specified in the [Moderation](https://github.com/ornato-t/lemmy-automoderator/wiki/Moderation) page. Various examples of the accepted syntax are available in the [lemmy-automoderator-examples](https://github.com/ornato-t/lemmy-automoderator-examples) repository.
+
+There are four kinds of rules available:
 - [Comment rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Comment) 
 - [Post rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Post) 
 - [Exception rules](https://github.com/ornato-t/lemmy-automoderator/wiki/Exception) 
