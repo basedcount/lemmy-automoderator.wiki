@@ -22,7 +22,7 @@ This rule removes all comments containing the word "pizza" posted in the communi
 | `community` | string | Community where the rule will be active |
 | `match` | string | Depending on the value of `type` it should be either a string or a [Regular Expression](https://regex101.com/) |
 | `type` | string, either `"regex"` or `"exact"` | Type of filter applied in `match`. If the filter is set to "regex", `match` will be treated as a [Regular Expression](https://regex101.com/); if set to "exact" all comments containing the string specified in `match` will be removed |
-| `whitelist_exempt` | boolean, either `true` or `false` | Set to `true` if whitelisted users should be exempt from the rule. See [Exception](#exception) for more information on the whitelist |
+| `whitelist_exempt` | boolean, either `true` or `false` | Set to `true` if whitelisted users should be exempt from the rule. See [Exception](https://github.com/ornato-t/lemmy-automoderator/wiki/Exception) for more information on the whitelist |
 | `mod_exempt` | boolean, either `true` or `false` | Set to `true` if community moderators should be exempt from the rule |
 | `message` | string or `null` | The message with which the bot will reply to the removed content. If set to `null` no reply will be sent |
 | `removal_reason` | string or `null` | The removal reason which will appear in the modlog. If set to `null` the reason will be left empty |
