@@ -29,7 +29,7 @@ Same as [Comment](#comment), save for one additional key:
 
 _Example: the sample rule posted above will remove all posts containing the word "pizza" in their title, but it will NOT remove those containing the word "pizza" in their body, such as a text post saying "I really like pizza" NOR their links, such as attaching the URL "pizza.example.com"._
 
-_To remove these last two occurrences, the bot will require two additional rules with respectively  `"field": "body"` and `"field": "link"`, or a single [rule on multiple fields](rules-on-multiple-fields)._
+_To remove these last two occurrences, the bot will require two additional rules with respectively  `"field": "body"` and `"field": "link"`, or a single [rule on multiple fields](Post#rules-on-multiple-fields)._
 
 ### Rules on multiple fields
 
